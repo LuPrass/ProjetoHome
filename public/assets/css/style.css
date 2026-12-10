@@ -1,0 +1,136 @@
+/* ==========================================================================
+   HomeSports&Bar — Estilos Visuais e Classes Reutilizáveis (Simplificadas)
+   ========================================================================== */
+
+/* Fundo com grade sutil estilo arena */
+.bg-turf-grid {
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12), transparent 40%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Containers e Cards reutilizáveis para deixar o HTML limpo */
+.secao {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.card-escuro {
+    background-color: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+}
+
+.subcard {
+    background-color: #070b14;
+    border: 1px solid #1e293b;
+    border-radius: 1rem;
+    padding: 1rem;
+}
+
+/* Campos de formulário padronizados */
+.campo-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background-color: #070b14;
+    border: 1px solid #334155;
+    color: #ffffff;
+    font-size: 0.875rem;
+}
+
+.campo-input:focus {
+    outline: none;
+    border-color: #10b981;
+}
+
+/* Botões principais */
+.btn-verde {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #10b981;
+    color: #070b14;
+    font-weight: 800;
+    padding: 0.9rem 1.5rem;
+    border-radius: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-verde:hover {
+    background-color: #34d399;
+}
+
+.btn-amarelo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #fbbf24;
+    color: #070b14;
+    font-weight: 800;
+    padding: 0.9rem 1.5rem;
+    border-radius: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-amarelo:hover {
+    background-color: #fcd34d;
+}
+
+.btn-cinza {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.9rem 1.5rem;
+    border-radius: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-cinza:hover {
+    background-color: #334155;
+}
+
+/* Drag & Drop (SortableJS) */
+.draggable-item {
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.draggable-item:active {
+    cursor: grabbing;
+}
+
+.sortable-ghost {
+    opacity: 0.45;
+    border: 2px dashed #f59e0b !important;
+}
+
+.dropzone-active {
+    border-color: #10b981 !important;
+    background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+@keyframes pulsePrice {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.07); color: #34d399; }
+    100% { transform: scale(1); }
+}
+
+.price-bump {
+    animation: pulsePrice 0.3s ease-out;
+}
