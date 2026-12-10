@@ -1,6 +1,7 @@
 # Configurações locais / sensíveis
 .env
 config/local.php
+config/producao.php
 
 # Uploads dinâmicos do painel admin (mantém a pasta no Git)
 public/uploads/*

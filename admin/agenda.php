@@ -32,16 +32,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $aviso = 'Bloqueio removido!';
     } elseif ($acao === 'add_gallery') {
         $url = trim($_POST['media_url'] ?? '');
+
+        // Se o proprietário enviou um arquivo de foto direto do computador/celular
+        if (!empty($_FILES['photo_file']['tmp_name']) && $_FILES['photo_file']['error'] === UPLOAD_ERR_OK) {
+            $ext = strtolower(pathinfo($_FILES['photo_file']['name'], PATHINFO_EXTENSION));
+            if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+                $nomeArquivo = 'futfesta_' . time() . '_' . random_int(100, 999) . '.' . $ext;
+                $destino = __DIR__ . '/../public/uploads/' . $nomeArquivo;
+                if (move_uploaded_file($_FILES['photo_file']['tmp_name'], $destino)) {
+                    $url = 'uploads/' . $nomeArquivo;
+                }
+            }
+        }
+
         if ($url !== '') {
-            $sql = 'INSERT INTO gallery_media (arena_id, title, category, media_url, instagram_permalink, is_active)
-                    VALUES (?, ?, "futfesta", ?, ?, 1)';
+            $sql = 'INSERT INTO gallery_media (arena_id, title, caption, category, media_url, instagram_permalink, is_active)
+                    VALUES (?, ?, ?, "futfesta", ?, ?, 1)';
             $pdo->prepare($sql)->execute([
                 $arenaId,
                 trim($_POST['title'] ?? 'FutFesta'),
+                trim($_POST['caption'] ?? '') ?: null,
                 $url,
                 trim($_POST['instagram_permalink'] ?? '') ?: null,
             ]);
-            $aviso = 'Foto adicionada na vitrine!';
+            $aviso = 'Foto real adicionada na vitrine!';
         }
     } elseif ($acao === 'delete_gallery') {
         $pdo->prepare('DELETE FROM gallery_media WHERE id = ? AND arena_id = ?')
@@ -126,28 +140,39 @@ $fotos = $stmt->fetchAll();
     <div class="card-escuro space-y-4">
         <h2 class="font-display font-bold text-lg text-white">2. Fotos da Vitrine FutFestas / Instagram</h2>
 
-        <form method="POST" class="subcard grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+        <form method="POST" enctype="multipart/form-data" class="subcard grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
             <input type="hidden" name="action" value="add_gallery">
-            <div>
-                <label class="block text-slate-400 mb-1">Título</label>
+            <div class="sm:col-span-3">
+                <label class="block text-slate-400 mb-1">Título *</label>
                 <input type="text" name="title" placeholder="Ex: FutFesta Pedro" required class="campo-input py-2">
             </div>
-            <div>
-                <label class="block text-slate-400 mb-1">Link da Imagem *</label>
-                <input type="url" name="media_url" placeholder="https://..." required class="campo-input py-2">
+            <div class="sm:col-span-3">
+                <label class="block text-slate-400 mb-1">Enviar Foto do Computador</label>
+                <input type="file" name="photo_file" accept=".jpg,.jpeg,.png,.webp" class="campo-input py-1.5 text-xs">
             </div>
-            <div>
-                <label class="block text-slate-400 mb-1">Link do Post IG (Opcional)</label>
-                <input type="url" name="instagram_permalink" placeholder="https://instagram.com/..." class="campo-input py-2">
+            <div class="sm:col-span-3">
+                <label class="block text-slate-400 mb-1">Ou Link da Imagem (URL)</label>
+                <input type="url" name="media_url" placeholder="https://..." class="campo-input py-2">
             </div>
-            <button type="submit" class="btn-amarelo py-2 text-xs">+ Publicar Foto</button>
+            <div class="sm:col-span-3">
+                <label class="block text-slate-400 mb-1">Legenda Curta (Opcional)</label>
+                <input type="text" name="caption" placeholder="Ex: Tema Grêmio + Buffet" class="campo-input py-2">
+            </div>
+            <div class="sm:col-span-9">
+                <label class="block text-slate-400 mb-1">Link do Post no Instagram (Opcional)</label>
+                <input type="url" name="instagram_permalink" placeholder="https://instagram.com/p/..." class="campo-input py-2">
+            </div>
+            <div class="sm:col-span-3">
+                <button type="submit" class="btn-amarelo w-full py-2 text-xs">+ Publicar Foto</button>
+            </div>
         </form>
 
         <?php if (!empty($fotos)): ?>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <?php foreach ($fotos as $f): ?>
+                    <?php $imgSrc = str_starts_with($f['media_url'], 'uploads/') ? ('../public/' . $f['media_url']) : $f['media_url']; ?>
                     <div class="subcard p-2 space-y-2">
-                        <img src="<?= e($f['media_url']) ?>" alt="<?= e($f['title']) ?>" class="w-full h-32 object-cover rounded-lg">
+                        <img src="<?= e($imgSrc) ?>" alt="<?= e($f['title']) ?>" class="w-full h-32 object-cover rounded-lg">
                         <div class="flex justify-between items-center">
                             <span class="truncate font-bold"><?= e($f['title']) ?></span>
                             <form method="POST">

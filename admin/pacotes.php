@@ -13,21 +13,22 @@ $aviso = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = $_POST['action'] ?? '';
 
-    // 1. Salvar contatos e taxas gerais
+    // 1. Salvar contatos, endereço e taxas gerais
     if ($acao === 'update_arena') {
-        $sql = 'UPDATE arenas SET whatsapp = ?, instagram_handle = ?, webarena_url = ?,
+        $sql = 'UPDATE arenas SET whatsapp = ?, instagram_handle = ?, address = ?, webarena_url = ?,
                 extra_hour_price = ?, extra_guest_food_price = ?, party_deposit_percent = ?
                 WHERE id = ?';
         $pdo->prepare($sql)->execute([
             trim($_POST['whatsapp'] ?? ''),
             trim($_POST['instagram_handle'] ?? ''),
+            trim($_POST['address'] ?? 'Canoas, Rio Grande do Sul'),
             trim($_POST['webarena_url'] ?? '') ?: null,
             (float) ($_POST['extra_hour_price'] ?? 450),
             (float) ($_POST['extra_guest_food_price'] ?? 65),
             (float) ($_POST['party_deposit_percent'] ?? 30),
             $arenaId,
         ]);
-        $aviso = 'Contatos e taxas atualizados!';
+        $aviso = 'Contatos, endereço e taxas atualizados!';
     }
 
     // 2. Salvar preços de um pacote fixo
@@ -97,6 +98,10 @@ $itens = $stmt->fetchAll();
             <div>
                 <label class="block text-slate-400 mb-1">Link WebArena (Opcional)</label>
                 <input type="url" name="webarena_url" value="<?= e($arena['webarena_url'] ?? '') ?>" class="campo-input">
+            </div>
+            <div class="sm:col-span-3">
+                <label class="block text-slate-400 mb-1">Endereço Completo em Canoas (atualiza o Google Maps automaticamente)</label>
+                <input type="text" name="address" value="<?= e($arena['address'] ?? '') ?>" placeholder="Ex: Rua Exemplo, 123 - Bairro, Canoas - RS" class="campo-input">
             </div>
             <div>
                 <label class="block text-slate-400 mb-1">Hora Extra Festa (R$)</label>

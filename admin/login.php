@@ -1,6 +1,6 @@
 <?php
 // ============================================================================
-// LOGIN DO PROPRIETÁRIO (/admin/login.php)
+// LOGIN DO PROPRIETÁRIO (/admin/login.php) — Identidade Visual Oficial
 // ============================================================================
 
 require_once __DIR__ . '/includes/auth.php';
@@ -42,11 +42,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../public/assets/css/style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
-    <div class="card-escuro max-w-md w-full space-y-5">
-        <div class="text-center">
-            <h1 class="font-extrabold text-2xl text-white">Painel do Proprietário</h1>
-            <p class="text-xs text-slate-400 mt-1">HomeSports&amp;Bar</p>
+<body class="bg-black text-white min-h-screen flex items-center justify-center p-4">
+    <div class="card-escuro border-[#FFDE00]/30 max-w-md w-full space-y-5">
+        <div class="text-center space-y-2">
+            <img src="../public/assets/img/logo.svg" alt="HomeSports&Bar" class="w-16 h-16 mx-auto">
+            <h1 class="font-extrabold text-2xl text-white">
+                Home<span class="text-[#FFDE00]">Sports</span><span class="text-[#F5820D]">&amp;Bar</span>
+            </h1>
+            <p class="text-xs text-[#FFF8DC]/75">Acesso Restrito do Proprietário</p>
         </div>
 
         <?php if ($erro !== ''): ?>
@@ -62,11 +65,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <label class="block text-slate-300 mb-1">Senha</label>
                 <input type="password" name="password" required class="campo-input">
             </div>
-            <button type="submit" class="btn-verde w-full text-sm">Entrar</button>
+            <button type="submit" class="btn-amarelo w-full text-sm">Entrar no Painel</button>
         </form>
 
         <div class="text-center">
-            <a href="../public/index.php" class="text-xs text-slate-400 hover:text-white">← Voltar ao site</a>
+            <a href="../public/index.php" class="text-xs text-slate-400 hover:text-[#FFDE00]">← Voltar ao site</a>
         </div>
     </div>
 </body>

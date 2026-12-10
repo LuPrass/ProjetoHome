@@ -1,18 +1,37 @@
 /* ==========================================================================
-   HomeSports&Bar — Estilos Visuais e Classes Reutilizáveis (Simplificadas)
+   HomeSports&Bar — Identidade Visual Oficial Extraída da Logo
+   Paleta Oficial:
+   - Preto Principal:   #000000
+   - Amarelo Ouro:      #FFDE00
+   - Amarelo Chopp:     #FFD200
+   - Laranja Dourado:   #F5820D
+   - Creme Espuma:      #FFF8DC
+   - Branco Puro:       #FFFFFF
    ========================================================================== */
 
-/* Fundo com grade sutil estilo arena */
+:root {
+    --preto-principal: #000000;
+    --preto-card: #111111;
+    --borda-escura: #262626;
+    --amarelo-ouro: #FFDE00;
+    --amarelo-chopp: #FFD200;
+    --laranja-chopp: #F5820D;
+    --creme-espuma: #FFF8DC;
+    --branco-puro: #FFFFFF;
+}
+
+/* Fundo com iluminação dourada e laranja sutil sobre o Preto #000000 */
 .bg-turf-grid {
+    background-color: var(--preto-principal);
     background-image:
-        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 45%),
-        radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.12), transparent 40%),
+        radial-gradient(circle at 18% 20%, rgba(255, 222, 0, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 15%, rgba(245, 130, 13, 0.15), transparent 42%),
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
-/* Containers e Cards reutilizáveis para deixar o HTML limpo */
+/* Containers e Cards reutilizáveis */
 .secao {
     max-width: 80rem;
     margin-left: auto;
@@ -22,15 +41,15 @@
 }
 
 .card-escuro {
-    background-color: #0f172a;
-    border: 1px solid #1e293b;
+    background-color: var(--preto-card);
+    border: 1px solid var(--borda-escura);
     border-radius: 1.5rem;
     padding: 1.5rem;
 }
 
 .subcard {
-    background-color: #070b14;
-    border: 1px solid #1e293b;
+    background-color: var(--preto-principal);
+    border: 1px solid #242424;
     border-radius: 1rem;
     padding: 1rem;
 }
@@ -40,25 +59,26 @@
     width: 100%;
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
-    background-color: #070b14;
-    border: 1px solid #334155;
-    color: #ffffff;
+    background-color: var(--preto-principal);
+    border: 1px solid #333333;
+    color: var(--branco-puro);
     font-size: 0.875rem;
 }
 
 .campo-input:focus {
     outline: none;
-    border-color: #10b981;
+    border-color: var(--amarelo-ouro);
+    box-shadow: 0 0 0 2px rgba(255, 222, 0, 0.2);
 }
 
-/* Botões principais */
+/* Botão Principal Dourado/Laranja Chopp (#FFD200 -> #F5820D) */
 .btn-verde {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: #10b981;
-    color: #070b14;
+    background: linear-gradient(135deg, var(--amarelo-chopp), var(--laranja-chopp));
+    color: var(--preto-principal);
     font-weight: 800;
     padding: 0.9rem 1.5rem;
     border-radius: 0.85rem;
@@ -66,16 +86,18 @@
 }
 
 .btn-verde:hover {
-    background-color: #34d399;
+    filter: brightness(1.08);
+    transform: translateY(-1px);
 }
 
+/* Botão Amarelo Ouro (#FFDE00) */
 .btn-amarelo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: #fbbf24;
-    color: #070b14;
+    background-color: var(--amarelo-ouro);
+    color: var(--preto-principal);
     font-weight: 800;
     padding: 0.9rem 1.5rem;
     border-radius: 0.85rem;
@@ -83,17 +105,19 @@
 }
 
 .btn-amarelo:hover {
-    background-color: #fcd34d;
+    background-color: var(--creme-espuma);
+    transform: translateY(-1px);
 }
 
+/* Botão Secundário Preto com Contorno Branco/Ouro */
 .btn-cinza {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: #1e293b;
-    border: 1px solid #334155;
-    color: #ffffff;
+    background-color: #161616;
+    border: 1px solid #383838;
+    color: var(--branco-puro);
     font-weight: 700;
     padding: 0.9rem 1.5rem;
     border-radius: 0.85rem;
@@ -101,10 +125,11 @@
 }
 
 .btn-cinza:hover {
-    background-color: #334155;
+    border-color: var(--amarelo-ouro);
+    color: var(--amarelo-ouro);
 }
 
-/* Drag & Drop (SortableJS) */
+/* Drag & Drop (SortableJS) com destaque nas cores da marca */
 .draggable-item {
     cursor: grab;
     user-select: none;
@@ -117,17 +142,17 @@
 
 .sortable-ghost {
     opacity: 0.45;
-    border: 2px dashed #f59e0b !important;
+    border: 2px dashed var(--laranja-chopp) !important;
 }
 
 .dropzone-active {
-    border-color: #10b981 !important;
-    background-color: rgba(16, 185, 129, 0.08) !important;
+    border-color: var(--amarelo-ouro) !important;
+    background-color: rgba(255, 222, 0, 0.08) !important;
 }
 
 @keyframes pulsePrice {
     0% { transform: scale(1); }
-    50% { transform: scale(1.07); color: #34d399; }
+    50% { transform: scale(1.07); color: var(--amarelo-ouro); }
     100% { transform: scale(1); }
 }
 

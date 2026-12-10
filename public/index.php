@@ -10,6 +10,15 @@ require_once __DIR__ . '/../includes/header.php';
 
 $depoimentos = getActiveTestimonials();
 
+// Se existir foto real da quadra em public/assets/img/capa.jpg (ou .png/.webp), usa ela automaticamente
+$imagemCapa = 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80';
+foreach (['capa.jpg', 'capa.png', 'capa.webp'] as $arqCapa) {
+    if (file_exists(__DIR__ . '/assets/img/' . $arqCapa)) {
+        $imagemCapa = 'assets/img/' . $arqCapa;
+        break;
+    }
+}
+
 // Lista simples dos 4 diferenciais principais para exibir em loop limpo
 $diferenciais = [
     [
@@ -66,7 +75,7 @@ $diferenciais = [
 
         <div class="lg:col-span-5">
             <div class="card-escuro space-y-3">
-                <img src="https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=900&q=80"
+                <img src="<?= e($imagemCapa) ?>"
                      alt="Quadra HomeSports&Bar"
                      class="w-full h-64 object-cover rounded-2xl">
                 <div class="grid grid-cols-3 gap-2 text-center text-xs">
@@ -197,8 +206,8 @@ $diferenciais = [
             </a>
         </div>
         <div class="lg:col-span-7">
-            <iframe title="Mapa Canoas"
-                    src="https://www.google.com/maps?q=Canoas,+RS,+Brasil&output=embed"
+            <iframe title="Mapa HomeSports&Bar"
+                    src="https://www.google.com/maps?q=<?= urlencode((string) $arena['address']) ?>&amp;output=embed"
                     class="w-full h-64 rounded-2xl border-0"
                     loading="lazy"></iframe>
         </div>

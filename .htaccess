@@ -1,0 +1,15 @@
+# ============================================================================
+# SEGURANÇA E ROTEAMENTO PARA HOSPEDAGEM COMPARTILHADA (Apache / cPanel / hPanel)
+# ============================================================================
+
+Options -Indexes
+
+# Em produção (HTTPS), descomente as 3 linhas abaixo para forçar o cadeado SSL:
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Bloqueia acesso direto a arquivos sensíveis (.sql, .md, .git, .gitignore)
+<FilesMatch "\.(sql|md|gitignore|log)$">
+    Require all denied
+</FilesMatch>

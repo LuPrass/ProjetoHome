@@ -71,7 +71,7 @@ require_once __DIR__ . '/../includes/header.php';
 
             <div class="subcard flex justify-between items-center text-xs">
                 <span id="dayHeaderLabel" class="font-bold text-white">Carregando...</span>
-                <span class="text-turf-400">Verde = Livre</span>
+                <span class="text-turf-400 font-bold">Destaque Ouro = Horário Livre</span>
             </div>
 
             <!-- Lista de Horários -->

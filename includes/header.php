@@ -6,6 +6,15 @@ $currentPage = $currentPage ?? 'home';
 $pageTitle = $pageTitle ?? ($arena['name'] . ' — Futebol 7 e FutFestas em Canoas');
 $waClean = cleanWhatsAppNumber($arena['whatsapp']);
 $igUser = ltrim((string) $arena['instagram_handle'], '@');
+
+// Prioriza logo.png/webp/jpg se você substituir depois; por padrão já usa o emblema logo.svg nas cores oficiais
+$arquivoLogo = '';
+foreach (['logo.png', 'logo.webp', 'logo.jpg', 'logo.svg'] as $nomeLogo) {
+    if (file_exists(__DIR__ . '/../public/assets/img/' . $nomeLogo)) {
+        $arquivoLogo = 'assets/img/' . $nomeLogo;
+        break;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
@@ -17,7 +26,7 @@ $igUser = ltrim((string) $arena['instagram_handle'], '@');
     <!-- Fontes Google -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS + Ícones Lucide -->
+    <!-- Tailwind CSS configurado com a Paleta Oficial da Logo -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -28,8 +37,25 @@ $igUser = ltrim((string) $arena['instagram_handle'], '@');
                         display: ['"Outfit"', 'sans-serif']
                     },
                     colors: {
-                        turf: { 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669' },
-                        arena: { 800: '#1e293b', 900: '#0f172a', 950: '#070b14' }
+                        // Fundo Preto Principal (#000000) e superfícies escuras
+                        arena: {
+                            800: '#1F1F1F',
+                            900: '#111111',
+                            950: '#000000'
+                        },
+                        // Tons oficiais extraídos da logo (Creme, Amarelo Ouro, Chopp e Laranja Dourado)
+                        turf: {
+                            300: '#FFF8DC', // Creme Claro (Espuma)
+                            400: '#FFDE00', // Amarelo Ouro / Borda Externa
+                            500: '#FFD200', // Amarelo Claro (Chopp)
+                            600: '#F5820D'  // Laranja Dourado (Chopp)
+                        },
+                        amber: {
+                            200: '#FFF8DC',
+                            300: '#FFDE00',
+                            400: '#FFD200',
+                            500: '#F5820D'
+                        }
                     }
                 }
             }
@@ -38,33 +64,33 @@ $igUser = ltrim((string) $arena['instagram_handle'], '@');
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-arena-950 text-slate-100 font-sans min-h-screen flex flex-col">
+<body class="bg-arena-950 text-white font-sans min-h-screen flex flex-col">
 
-    <!-- MENU DE NAVEGAÇÃO -->
-    <header class="sticky top-0 z-50 bg-arena-950/90 backdrop-blur border-b border-slate-800">
+    <!-- MENU DE NAVEGAÇÃO (Preto #000000 com detalhe Ouro #FFDE00) -->
+    <header class="sticky top-0 z-50 bg-arena-950/95 backdrop-blur border-b border-[#FFDE00]/25">
         <div class="secao h-20 flex items-center justify-between">
-            <!-- Logo -->
+            <!-- Logo Oficial -->
             <a href="index.php" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-turf-500 text-arena-950 flex items-center justify-center font-black">
-                    <i data-lucide="trophy" class="w-5 h-5"></i>
-                </div>
+                <?php if ($arquivoLogo !== ''): ?>
+                    <img src="<?= e($arquivoLogo) ?>" alt="<?= e($arena['name']) ?>" class="h-12 w-12 object-contain">
+                <?php endif; ?>
                 <div>
                     <span class="font-display font-extrabold text-xl text-white block leading-none">
-                        Home<span class="text-turf-400">Sports</span><span class="text-amber-400">&amp;Bar</span>
+                        Home<span class="text-[#FFDE00]">Sports</span><span class="text-[#F5820D]">&amp;Bar</span>
                     </span>
-                    <span class="text-[11px] text-slate-400"><?= e($arena['city']) ?></span>
+                    <span class="text-[11px] text-[#FFF8DC]/75">Av. Inconfidência, 740 • Canoas</span>
                 </div>
             </a>
 
             <!-- Links Desktop -->
             <nav class="hidden md:flex items-center gap-2 text-sm font-semibold">
-                <a href="index.php" class="px-4 py-2 rounded-lg <?= $currentPage === 'home' ? 'bg-slate-800 text-white' : 'text-slate-300 hover:text-white' ?>">
+                <a href="index.php" class="px-4 py-2 rounded-lg <?= $currentPage === 'home' ? 'bg-arena-800 text-[#FFDE00] border border-[#FFDE00]/40' : 'text-slate-200 hover:text-[#FFDE00]' ?>">
                     O Espaço
                 </a>
-                <a href="futfestas.php" class="px-4 py-2 rounded-lg <?= $currentPage === 'futfestas' ? 'bg-amber-400 text-arena-950 font-bold' : 'text-amber-300 hover:bg-amber-500/10' ?>">
+                <a href="futfestas.php" class="px-4 py-2 rounded-lg <?= $currentPage === 'futfestas' ? 'bg-[#FFDE00] text-black font-extrabold' : 'text-[#FFDE00] hover:bg-[#FFDE00]/10' ?>">
                     🎉 FutFestas
                 </a>
-                <a href="agendamento.php" class="px-4 py-2 rounded-lg <?= $currentPage === 'agendamento' ? 'bg-turf-500 text-arena-950 font-bold' : 'text-slate-300 hover:text-white' ?>">
+                <a href="agendamento.php" class="px-4 py-2 rounded-lg <?= $currentPage === 'agendamento' ? 'bg-[#F5820D] text-black font-extrabold' : 'text-slate-200 hover:text-[#FFD200]' ?>">
                     ⚽ Quadra &amp; Churrasqueira
                 </a>
                 <a href="../admin/login.php" class="px-3 py-2 text-xs text-slate-400 hover:text-white">
@@ -73,16 +99,16 @@ $igUser = ltrim((string) $arena['instagram_handle'], '@');
             </nav>
 
             <!-- Botão Menu Celular -->
-            <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg bg-slate-800 text-white">
+            <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg bg-arena-800 text-[#FFDE00]">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
 
         <!-- Menu Celular -->
-        <div id="mobileMenuDrawer" class="hidden md:hidden bg-arena-900 border-t border-slate-800 p-4 space-y-2 text-sm font-semibold">
-            <a href="index.php" class="block p-3 rounded-lg bg-slate-800/50">🏟️ O Espaço</a>
-            <a href="futfestas.php" class="block p-3 rounded-lg bg-amber-500/15 text-amber-300">🎉 FutFestas (Pacotes)</a>
-            <a href="agendamento.php" class="block p-3 rounded-lg bg-slate-800/50">⚽ Quadra &amp; Churrasqueira</a>
+        <div id="mobileMenuDrawer" class="hidden md:hidden bg-arena-900 border-t border-neutral-800 p-4 space-y-2 text-sm font-semibold">
+            <a href="index.php" class="block p-3 rounded-lg bg-arena-800 text-white">🏟️ O Espaço</a>
+            <a href="futfestas.php" class="block p-3 rounded-lg bg-[#FFDE00]/15 text-[#FFDE00]">🎉 FutFestas (Pacotes)</a>
+            <a href="agendamento.php" class="block p-3 rounded-lg bg-[#F5820D]/15 text-[#FFD200]">⚽ Quadra &amp; Churrasqueira</a>
             <a href="../admin/login.php" class="block p-3 text-xs text-slate-400">🔒 Área do Proprietário</a>
         </div>
     </header>

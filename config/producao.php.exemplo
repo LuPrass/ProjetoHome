@@ -1,0 +1,12 @@
+<?php
+// ============================================================================
+// MODELO PARA HOSPEDAGEM EM PRODUÇÃO (homesportebar.com)
+// Quando subir o site na hospedagem:
+// 1. Renomeie este arquivo para: producao.php
+// 2. Preencha os dados do banco MySQL criados no painel da hospedagem (cPanel/hPanel)
+// ============================================================================
+
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'u123456_homesportsbar');
+define('DB_USER', 'u123456_admin');
+define('DB_PASS', 'SENHA_FORTE_DO_BANCO_AQUI');
