@@ -301,9 +301,14 @@ $dadosParaJS = [
                     <label class="block text-slate-300 mb-1">Seu WhatsApp com DDD *</label>
                     <input type="tel" id="customerPhone" placeholder="(51) 99999-9999" required class="campo-input">
                 </div>
-                <div>
-                    <label class="block text-slate-300 mb-1">Tema da Decoração (Opcional)</label>
-                    <input type="text" id="themeNotes" placeholder="Ex: Grêmio, Inter, Seleção..." class="campo-input">
+                <div id="themeFieldWrapper">
+                    <label class="block text-slate-300 mb-1">Tema da Decoração *</label>
+                    <select id="themeNotes" class="campo-input">
+                        <option value="Inter">🔴⚪ Inter</option>
+                        <option value="Grêmio">🔵⚫⚪ Grêmio</option>
+                        <option value="Champions League">🏆 Champions League</option>
+                        <option value="Brasil">🇧🇷 Brasil</option>
+                    </select>
                 </div>
                 <div>
                     <label class="block text-slate-300 mb-1">Observações (Opcional)</label>

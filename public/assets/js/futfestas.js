@@ -436,12 +436,18 @@
 
         let total = 0;
         let hasInflatables = false;
+        let hasDecoration = false;
         const lines = [];
+
+        const themeWrapperEl = document.getElementById('themeFieldWrapper');
+        const themeSelectEl = document.getElementById('themeNotes');
 
         if (state.mode === 'fixed') {
             const pkg = packages.find((p) => Number(p.id) === state.selectedPackageId) || packages[0];
             if (pkg) {
                 hasInflatables = Number(pkg.has_inflatables) === 1;
+                hasDecoration = ['ouro', 'prata', 'bronze'].includes(String(pkg.slug || '').toLowerCase()) ||
+                    (Array.isArray(pkg.items) && pkg.items.some((txt) => /decora/i.test(txt)));
                 const basePrice = Number(
                     state.tier === 'sunday'
                         ? pkg.price_sunday
@@ -496,6 +502,9 @@
                 if (Number(item.triggers_inflatable_limit) === 1) {
                     hasInflatables = true;
                 }
+                if (item.code === 'decoracao_tematica') {
+                    hasDecoration = true;
+                }
                 const sub = Number(item.price) * qty;
                 total += sub;
                 lines.push({
@@ -543,14 +552,31 @@
             }
         }
 
+        state.hasDecoration = hasDecoration;
+        if (themeWrapperEl) {
+            if (hasDecoration) {
+                themeWrapperEl.classList.remove('hidden');
+            } else {
+                themeWrapperEl.classList.add('hidden');
+            }
+        }
+
+        const chosenTheme = (hasDecoration && themeSelectEl) ? themeSelectEl.value : '';
+
         // Renderiza linhas do resumo lateral
         if (summaryItemsList) {
+            const themeRowHtml = chosenTheme
+                ? `<li class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-800/70">
+                       <span class="text-amber-300 font-semibold">🎨 Tema da Decoração</span>
+                       <strong class="text-white shrink-0">${chosenTheme}</strong>
+                   </li>`
+                : '';
             summaryItemsList.innerHTML = lines.map((ln) => `
                 <li class="flex items-start justify-between gap-3 py-1.5 border-b border-slate-800/70 last:border-0">
                     <span class="text-slate-300">${ln.label}</span>
                     <strong class="text-white shrink-0">${fmtBRL(ln.value)}</strong>
                 </li>
-            `).join('');
+            `).join('') + themeRowHtml;
         }
 
         if (summaryTotalDisplay) summaryTotalDisplay.textContent = fmtBRL(total);
@@ -599,7 +625,7 @@
         }
     }
 
-    [adultsInput, childrenInput, fixedExtraHoursSelect].forEach((el) => {
+    [adultsInput, childrenInput, fixedExtraHoursSelect, document.getElementById('themeNotes')].forEach((el) => {
         if (el) {
             el.addEventListener('input', () => {
                 if (state.mode === 'custom') renderCustomBuilder();
@@ -648,7 +674,7 @@
                 start_time: partyStartTimeSelect?.value || '16:00',
                 customer_name: document.getElementById('customerName')?.value.trim() || '',
                 customer_phone: document.getElementById('customerPhone')?.value.trim() || '',
-                theme_notes: document.getElementById('themeNotes')?.value.trim() || '',
+                theme_notes: state.hasDecoration ? (document.getElementById('themeNotes')?.value.trim() || '') : '',
                 customer_notes: document.getElementById('customerNotes')?.value.trim() || '',
                 payment_method: paymentRadio ? paymentRadio.value : 'pix',
                 items: []

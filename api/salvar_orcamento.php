@@ -28,8 +28,12 @@ try {
     $dataEvento   = trim($dados['event_date'] ?? '');
     $horaInicio   = trim($dados['start_time'] ?? '19:00');
     $pagamento    = trim($dados['payment_method'] ?? 'pix');
-    $temaFesta    = trim($dados['theme_notes'] ?? '') ?: null;
+    $temaEnviado  = trim($dados['theme_notes'] ?? '');
     $observacoes  = trim($dados['customer_notes'] ?? '') ?: null;
+
+    // Aceita somente um dos 4 temas de decoração disponíveis no espaço
+    $temasPermitidos = ['Inter', 'Grêmio', 'Champions League', 'Brasil'];
+    $temaFesta = in_array($temaEnviado, $temasPermitidos, true) ? $temaEnviado : null;
 
     if ($nomeCliente === '' || $telefone === '' || $dataEvento === '') {
         http_response_code(400);

@@ -381,7 +381,7 @@ INSERT INTO `custom_items` (
 ),
 (
   1, 'decoracao_tematica', 'Decoração Temática',
-  'Mesa decorada com o tema esportivo ou infantil escolhido pelo aniversariante.',
+  'Mesa decorada com um dos 4 temas disponíveis: Inter, Grêmio, Champions League ou Brasil.',
   'decoracao', 'party', 'fixed', 'evento', 250.00, 1, 1, 0, NULL, 0, 5, 1
 ),
 (
