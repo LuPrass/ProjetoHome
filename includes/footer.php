@@ -12,16 +12,21 @@ $igUser = ltrim((string) $arena['instagram_handle'], '@');
 
             <!-- Sobre -->
             <div class="space-y-3">
-                <h3 class="font-display font-extrabold text-lg text-white">
-                    Home<span class="text-turf-400">Sports</span><span class="text-amber-400">&amp;Bar</span>
-                </h3>
+                <div class="flex items-center gap-3">
+                    <img src="assets/img/logo_home.jpg" alt="<?= e($arena['name']) ?>" class="w-12 h-12 rounded-full object-cover">
+                    <h3 class="font-display font-extrabold text-lg text-white">
+                        Home<span class="text-turf-400">Sports</span><span class="text-amber-400">&amp;Bar</span>
+                    </h3>
+                </div>
                 <p class="text-slate-400 text-xs leading-relaxed">
                     Quadra de Futebol 7 coberta, bar, churrasqueira, quiosque e as melhores FutFestas de aniversário em <?= e($arena['city']) ?>.
                 </p>
-                <div class="flex gap-3 pt-1 text-xs font-bold">
+                <div class="flex flex-wrap gap-3 pt-1 text-xs font-bold">
                     <a href="https://wa.me/<?= e($waClean) ?>" target="_blank" class="text-turf-400 hover:underline">WhatsApp</a>
                     <span class="text-slate-700">•</span>
                     <a href="https://instagram.com/<?= e($igUser) ?>" target="_blank" class="text-amber-400 hover:underline"><?= e($arena['instagram_handle']) ?></a>
+                    <span class="text-slate-700">•</span>
+                    <a href="https://www.facebook.com/<?= e($igUser) ?>" target="_blank" class="text-sky-400 hover:underline">Facebook</a>
                 </div>
             </div>
 

@@ -10,6 +10,7 @@ $adminSection = $adminSection ?? 'dashboard';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin — HomeSports&amp;Bar</title>
+    <link rel="icon" type="image/jpeg" href="../public/assets/img/logo_home.jpg">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -34,7 +35,7 @@ $adminSection = $adminSection ?? 'dashboard';
         <div class="secao h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-4">
                 <a href="index.php" class="font-display font-extrabold text-lg text-white flex items-center gap-2">
-                    <img src="../public/assets/img/logo.svg" alt="Logo" class="w-8 h-8">
+                    <img src="../public/assets/img/logo_home.jpg" alt="Logo" class="w-9 h-9 rounded-full object-cover">
                     <span>Admin <span class="text-[#FFDE00]">HomeSports</span><span class="text-[#F5820D]">&amp;Bar</span></span>
                 </a>
                 <nav class="hidden md:flex gap-2 text-xs font-bold">

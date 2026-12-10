@@ -7,14 +7,8 @@ $pageTitle = $pageTitle ?? ($arena['name'] . ' — Futebol 7 e FutFestas em Cano
 $waClean = cleanWhatsAppNumber($arena['whatsapp']);
 $igUser = ltrim((string) $arena['instagram_handle'], '@');
 
-// Prioriza logo.png/webp/jpg se você substituir depois; por padrão já usa o emblema logo.svg nas cores oficiais
-$arquivoLogo = '';
-foreach (['logo.png', 'logo.webp', 'logo.jpg', 'logo.svg'] as $nomeLogo) {
-    if (file_exists(__DIR__ . '/../public/assets/img/' . $nomeLogo)) {
-        $arquivoLogo = 'assets/img/' . $nomeLogo;
-        break;
-    }
-}
+// Logo oficial da HomeSports&Bar
+$arquivoLogo = 'assets/img/logo_home.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
@@ -22,6 +16,7 @@ foreach (['logo.png', 'logo.webp', 'logo.jpg', 'logo.svg'] as $nomeLogo) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
+    <link rel="icon" type="image/jpeg" href="<?= e($arquivoLogo) ?>">
 
     <!-- Fontes Google -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,18 +32,16 @@ foreach (['logo.png', 'logo.webp', 'logo.jpg', 'logo.svg'] as $nomeLogo) {
                         display: ['"Outfit"', 'sans-serif']
                     },
                     colors: {
-                        // Fundo Preto Principal (#000000) e superfícies escuras
                         arena: {
                             800: '#1F1F1F',
                             900: '#111111',
                             950: '#000000'
                         },
-                        // Tons oficiais extraídos da logo (Creme, Amarelo Ouro, Chopp e Laranja Dourado)
                         turf: {
-                            300: '#FFF8DC', // Creme Claro (Espuma)
-                            400: '#FFDE00', // Amarelo Ouro / Borda Externa
-                            500: '#FFD200', // Amarelo Claro (Chopp)
-                            600: '#F5820D'  // Laranja Dourado (Chopp)
+                            300: '#FFF8DC',
+                            400: '#FFDE00',
+                            500: '#FFD200',
+                            600: '#F5820D'
                         },
                         amber: {
                             200: '#FFF8DC',
@@ -66,14 +59,12 @@ foreach (['logo.png', 'logo.webp', 'logo.jpg', 'logo.svg'] as $nomeLogo) {
 </head>
 <body class="bg-arena-950 text-white font-sans min-h-screen flex flex-col">
 
-    <!-- MENU DE NAVEGAÇÃO (Preto #000000 com detalhe Ouro #FFDE00) -->
+    <!-- MENU DE NAVEGAÇÃO -->
     <header class="sticky top-0 z-50 bg-arena-950/95 backdrop-blur border-b border-[#FFDE00]/25">
         <div class="secao h-20 flex items-center justify-between">
-            <!-- Logo Oficial -->
+            <!-- Logo Original Oficial -->
             <a href="index.php" class="flex items-center gap-3">
-                <?php if ($arquivoLogo !== ''): ?>
-                    <img src="<?= e($arquivoLogo) ?>" alt="<?= e($arena['name']) ?>" class="h-12 w-12 object-contain">
-                <?php endif; ?>
+                <img src="<?= e($arquivoLogo) ?>" alt="<?= e($arena['name']) ?>" class="h-14 w-14 rounded-full object-cover drop-shadow">
                 <div>
                     <span class="font-display font-extrabold text-xl text-white block leading-none">
                         Home<span class="text-[#FFDE00]">Sports</span><span class="text-[#F5820D]">&amp;Bar</span>

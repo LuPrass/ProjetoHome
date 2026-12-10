@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="bg-black text-white min-h-screen flex items-center justify-center p-4">
     <div class="card-escuro border-[#FFDE00]/30 max-w-md w-full space-y-5">
         <div class="text-center space-y-2">
-            <img src="../public/assets/img/logo.svg" alt="HomeSports&Bar" class="w-16 h-16 mx-auto">
+            <img src="../public/assets/img/logo_home.jpg" alt="HomeSports&Bar" class="w-20 h-20 mx-auto rounded-full object-cover">
             <h1 class="font-extrabold text-2xl text-white">
                 Home<span class="text-[#FFDE00]">Sports</span><span class="text-[#F5820D]">&amp;Bar</span>
             </h1>
