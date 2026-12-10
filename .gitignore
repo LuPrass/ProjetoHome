@@ -1,0 +1,12 @@
+# Configurações locais / sensíveis
+.env
+config/local.php
+
+# Uploads dinâmicos do painel admin (mantém a pasta no Git)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Arquivos de sistema e editor
+.DS_Store
+Thumbs.db
+*.log
